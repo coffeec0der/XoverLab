@@ -37,6 +37,7 @@ This repository contains no manufacturer firmware or code.*
 |---|---|
 | Klipsch The Fives (`DSPTFV02/03.bin` + `MCUTFV02/03.bin`) | **Tested on one pair (mine).** Crossover, sub-out, levels, EQ, Dynamic Bass and the extra correction bands (bass and mid band tested) all confirmed by ear. |
 | Other units / hardware revisions of The Fives | **Not tested.** Probably the same if your speaker uses the DSPTFV/MCUTFV files, but not verified. `FIVESDSP/FIVESMCU` files are copied unchanged. |
+| Other firmware versions of The Fives | **Not officially supported.** Older or newer releases should also work as long as they are the USB update files, but only the current Klipsch download has been tested. The app refuses files it doesn't recognise. |
 | The Sevens, The Nines, other models | **Not supported.** The tool refuses files it doesn't recognise. |
 
 ## Download
@@ -51,8 +52,9 @@ It's a universal app (Apple silicon and Intel) for macOS 14 or later.
 
 ## How to use it
 
-1. **Get the official firmware.** Download the official The Fives USB update package from
-   Klipsch and unzip it. Keep this folder as your untouched backup.
+1. **Get the official firmware from Klipsch.** XoverLab doesn't include any firmware; you download
+   it yourself. On the Klipsch support website, open the **USB firmware update** page for The Fives:
+   **step 1** there has the download. Unzip it and keep this folder as your untouched backup.
 2. **Load it.** Open XoverLab, accept the disclaimer and drag the firmware folder onto the
    **Firmware** page. The app checks the files and shows what it found.
 3. **Adjust.** Use the pages in the sidebar (Sub-Out, Crossover, Levels & EQ, Dynamic Bass).
