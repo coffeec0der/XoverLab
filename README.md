@@ -36,7 +36,7 @@ Then follow [How to use it](#how-to-use-it) below.
 > **Don't change the woofer/tweeter crossover frequency.** The speaker's drivers and acoustic
 > design are made for Klipsch's crossover. Moving it isn't what the speaker is designed for:
 > lowering it can overload and damage the tweeter, and raising it pushes the woofer into a range
-> it doesn't play well. The option exists for experiments only; leave it at stock.
+> it doesn't play well. In the app it's locked behind **Expert mode** for experiments only; leave it at stock.
 
 *XoverLab is not affiliated with, endorsed by or supported by Klipsch Group, Inc. "Klipsch" and
 "The Fives" are trademarks of their owner and are used only to describe compatibility.
@@ -64,8 +64,8 @@ This repository contains no manufacturer firmware or code.*
 |---|---|
 | ![Firmware page: loaded files, checksum and self-test](docs/screenshots/firmware.webp) | ![Sub-Out page: crossover frequency, slope and Q presets](docs/screenshots/sub-out.webp) |
 | **Firmware:** load the official files; the app checks them | **Sub-Out:** crossover to the subwoofer, slope and Q |
-| ![Woofer / Tweeter page: crossover sliders and response chart](docs/screenshots/woofer-tweeter.webp) | ![Levels & EQ page: levels and factory tonal EQ](docs/screenshots/levels-eq.webp) |
-| **Woofer / Tweeter:** crossover inside the speaker (leave at stock) | **Levels & EQ:** levels, fixed boost and Klipsch's EQ |
+| ![Export page: FAT32 guide and Prepare USB Stick](docs/screenshots/export.webp) | ![Levels & EQ page: levels and factory tonal EQ](docs/screenshots/levels-eq.webp) |
+| **Export:** prepares the USB stick with the patched files | **Levels & EQ:** levels, fixed boost and Klipsch's EQ |
 
 ## Supported models
 
