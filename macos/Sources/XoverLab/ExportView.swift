@@ -26,14 +26,27 @@ struct ExportView: View {
                 }
             }
 
-            Card(title: "Prepare USB stick (recommended)", systemImage: "externaldrive") {
-                Text("Writes the complete update package to the folder or USB stick you choose: every original file from the Klipsch package, with the patched files swapped in.")
+            Card(title: "Prepare USB stick", systemImage: "externaldrive") {
+                Text("Writes the complete update package to the USB stick: every original file from the Klipsch package, with the patched files swapped in.")
                     .font(.callout).foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Format the stick as FAT32 first (this erases it):").font(.callout.bold())
+                    step(1, "Open Disk Utility and choose View → Show All Devices.")
+                    step(2, "Select the USB stick itself (the top entry), then click Erase.")
+                    step(3, "Format: MS-DOS (FAT), Scheme: Master Boot Record, then Erase.")
+                    step(4, "Click Prepare USB Stick below and select the stick itself, not a folder on it.")
+                    Button("Open Disk Utility") { openDiskUtility() }
+                        .padding(.top, 2)
+                }
+                .padding(10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 8))
                 Text("\(model.packageFiles.count) file(s) in the loaded package: "
                      + model.packageFiles.map(\.lastPathComponent).joined(separator: ", "))
                     .font(.caption).foregroundStyle(.secondary)
                 Button {
-                    chooseFolder(title: "Choose the USB stick (or a folder) for the update package", prompt: "Write Package Here") { url in
+                    chooseFolder(title: "Choose the USB stick for the update package", prompt: "Write Package Here") { url in
+                        guard driveLooksUsable(url) else { return }
                         let conflicts = model.usbConflicts(in: url)
                         if conflicts.isEmpty || confirmOverwrite(conflicts) { model.prepareUSB(at: url) }
                     }
@@ -43,15 +56,6 @@ struct ExportView: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .disabled(model.pendingWrites.isEmpty || model.packageFiles.isEmpty)
-            }
-
-            Card(title: "Export only the patched files", systemImage: "square.and.arrow.up") {
-                Button {
-                    chooseFolder(title: "Choose a folder for the patched firmware", prompt: "Export Here") { model.export(to: $0) }
-                } label: {
-                    Label("Export Patched Files…", systemImage: "square.and.arrow.up")
-                }
-                .disabled(model.pendingWrites.isEmpty)
             }
 
             if let err = model.exportError {
@@ -73,7 +77,7 @@ struct ExportView: View {
             Card(title: "Before you flash", systemImage: "checklist") {
                 bullet("Only The Fives with the DSPTFV/MCUTFV files have been tested (on one pair). Other models and the FIVES* files are untested.")
                 bullet("Change one thing at a time and listen after each update.")
-                bullet("Keep the original files so you can flash them back.")
+                bullet("Keep the original files so you can flash them back: format the stick, copy the original package onto it and update again.")
                 bullet("Unplug the speaker for 30 seconds after an update so the DSP reloads.")
             }
 
@@ -109,6 +113,61 @@ struct ExportView: View {
         if panel.runModal() == .OK, let url = panel.url {
             action(url)
         }
+    }
+
+    private func step(_ n: Int, _ text: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text("\(n).").monospacedDigit().foregroundStyle(.secondary)
+            Text(text)
+        }
+        .font(.callout)
+    }
+
+    private func openDiskUtility() {
+        let url = URL(fileURLWithPath: "/System/Applications/Utilities/Disk Utility.app")
+        NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
+    }
+
+    /// Checks the chosen location before writing: an external drive must be FAT, and the package
+    /// must go to the top level of the stick. Internal folders are allowed (to copy manually later).
+    private func driveLooksUsable(_ url: URL) -> Bool {
+        let keys: Set<URLResourceKey> = [.volumeIsInternalKey, .volumeURLKey, .volumeNameKey]
+        let values = try? url.resourceValues(forKeys: keys)
+        if values?.volumeIsInternal == true { return true }
+
+        var fs = statfs()
+        var fsType = ""
+        if statfs(url.path, &fs) == 0 {
+            var typeName = fs.f_fstypename
+            let capacity = MemoryLayout.size(ofValue: typeName)
+            fsType = withUnsafePointer(to: &typeName) {
+                $0.withMemoryRebound(to: CChar.self, capacity: capacity) {
+                    String(cString: $0)
+                }
+            }
+        }
+        let name = values?.volumeName ?? "This drive"
+        if fsType != "msdos" {
+            let alert = NSAlert()
+            alert.messageText = "\(name) is not formatted as FAT32"
+            alert.informativeText = "The speaker's USB update needs a FAT32 stick" + (fsType.isEmpty ? "" : " (this one is \(fsType))")
+                + ". Format it in Disk Utility first: Erase, Format MS-DOS (FAT), Scheme Master Boot Record. This erases the stick."
+            alert.alertStyle = .warning
+            alert.addButton(withTitle: "Open Disk Utility")
+            alert.addButton(withTitle: "Cancel")
+            if alert.runModal() == .alertFirstButtonReturn { openDiskUtility() }
+            return false
+        }
+        if let root = values?.volume, root.standardizedFileURL.path != url.standardizedFileURL.path {
+            let alert = NSAlert()
+            alert.messageText = "Write into a folder on the stick?"
+            alert.informativeText = "The speaker looks for the update files at the top level of the stick. Select the stick itself (\(name)) instead of a folder on it."
+            alert.alertStyle = .warning
+            alert.addButton(withTitle: "Cancel")
+            alert.addButton(withTitle: "Write Here Anyway")
+            return alert.runModal() == .alertSecondButtonReturn
+        }
+        return true
     }
 
     private func confirmOverwrite(_ names: [String]) -> Bool {

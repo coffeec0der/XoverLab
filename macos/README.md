@@ -26,8 +26,8 @@ A native SwiftUI app for macOS 14 (Sonoma) or later. On first launch it shows th
   presets (Stock / Gentle / Recommended / Strong), knee, roll-off and maximum-boost sliders,
   and charts of the total boost at 30 Hz per volume step.
 - **Export:** **Prepare USB Stick** writes the complete update package (every original
-  file, with the patched ones swapped in) plus `XoverLab-changes.txt`. Or export only the
-  patched files. It never writes into the folder holding the originals.
+  file, with the patched ones swapped in) plus `XoverLab-changes.txt`. It doesn't format the
+  stick: format it as FAT32 in Disk Utility first (the app shows how and refuses a non-FAT drive).
 - **Presets:** save and load all settings as a JSON file; reset everything to stock.
 - **Loading already-patched files:** the app recognises patched DSPTFV02/03 and MCUTFV02/03
   files (by a fingerprint of everything XoverLab never changes), restores the exact factory

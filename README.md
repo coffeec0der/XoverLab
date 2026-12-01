@@ -57,12 +57,15 @@ It's a universal app (Apple silicon and Intel) for macOS 14 or later.
    **Firmware** page. The app checks the files and shows what it found.
 3. **Adjust.** Use the pages in the sidebar (Sub-Out, Crossover, Levels & EQ, Dynamic Bass).
    Charts show the result. **Change one thing at a time** and start with small changes.
-4. **Prepare a USB stick.** On the **Export** page, click **Prepare USB Stick** and pick an
-   empty USB stick (FAT32). The app writes the complete update package with the patched files
-   swapped in, plus `XoverLab-changes.txt` listing what you changed.
-5. **Update the speaker** with the stick, following Klipsch's normal USB update procedure.
-6. **Power cycle.** When the update is done, unplug the speakers for about 30 seconds and plug them back in.
-7. **Listen.** Not happy? Go back to step 3. You can also save your settings as a preset.
+4. **Format a USB stick as FAT32.** XoverLab doesn't format drives. In **Disk Utility**
+   (the app has a button for it), choose View → Show All Devices, select the stick itself,
+   click **Erase**, choose Format **MS-DOS (FAT)** and Scheme **Master Boot Record**. This erases the stick.
+5. **Prepare the USB stick.** On the **Export** page, click **Prepare USB Stick** and select the
+   stick itself. The app writes the complete update package with the patched files swapped in,
+   plus `XoverLab-changes.txt` listing what you changed. It warns you if the stick isn't FAT32.
+6. **Update the speaker** with the stick, following Klipsch's normal USB update procedure.
+7. **Power cycle.** When the update is done, unplug the speakers for about 30 seconds and plug them back in.
+8. **Listen.** Not happy? Go back to step 3. You can also save your settings as a preset.
 
 **Back to stock:** copy the original, untouched firmware files to the USB stick and run the
 update again.
