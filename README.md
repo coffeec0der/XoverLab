@@ -31,6 +31,18 @@ This repository contains no manufacturer firmware or code.*
   example to tame a room or furniture resonance. They replace the bass/mid/treble tone controls.
 - **Expert mode:** looser limits for experiments. Every filter is still checked for validity and stability.
 
+## Screenshots
+
+> [!NOTE]
+> XoverLab is still being updated, so the app may look slightly different from these screenshots.
+
+| | |
+|---|---|
+| ![Firmware page: loaded files, checksum and self-test](docs/screenshots/firmware.webp) | ![Sub-Out page: crossover frequency, slope and Q presets](docs/screenshots/sub-out.webp) |
+| **Firmware:** load the official files; the app checks them | **Sub-Out:** crossover to the subwoofer, slope and Q |
+| ![Woofer / Tweeter page: crossover sliders and response chart](docs/screenshots/woofer-tweeter.webp) | ![Levels & EQ page: levels and factory tonal EQ](docs/screenshots/levels-eq.webp) |
+| **Woofer / Tweeter:** crossover inside the speaker | **Levels & EQ:** levels, fixed boost and Klipsch's EQ |
+
 ## Supported models
 
 | Model | Status |
@@ -43,7 +55,7 @@ This repository contains no manufacturer firmware or code.*
 ## Download
 
 Get `XoverLab-macOS.zip` from the [Releases page](https://github.com/coffeec0der/XoverLab/releases).
-It's a universal app (Apple silicon and Intel) for macOS 14 or later.
+It's a universal app (Apple silicon and Intel) for macOS 14 or later. Tested on an Apple silicon Mac (M1); not tested on Intel Macs.
 
 1. Unzip it and move **XoverLab** to Applications.
 2. The app is not notarized, so the first time macOS blocks it. Open
