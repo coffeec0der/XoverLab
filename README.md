@@ -71,8 +71,8 @@ This repository contains no manufacturer firmware or code.*
 
 | Model | Status |
 |---|---|
-| Klipsch The Fives (`DSPTFV02/03.bin` + `MCUTFV02/03.bin`) | **Tested on one pair (mine).** Crossover, sub-out, levels, EQ, Dynamic Bass and the extra correction bands (bass and mid band tested) all confirmed by ear. |
-| Other units / hardware revisions of The Fives | **Not tested.** Probably the same if your speaker uses the DSPTFV/MCUTFV files, but not verified. `FIVESDSP/FIVESMCU` files are copied unchanged. |
+| Klipsch The Fives, hardware revision **02.00.01** (`DSPTFV02/03.bin` + `MCUTFV02/03.bin`) | **Tested on one pair (mine).** Crossover, sub-out, levels, EQ, Dynamic Bass and the extra correction bands (bass and mid band tested) all confirmed by ear. |
+| Other hardware revisions of The Fives | **Not tested.** You can see yours in the Klipsch app. Probably the same if your speaker uses the DSPTFV/MCUTFV files, but not verified. `FIVESDSP/FIVESMCU` files are copied unchanged. |
 | Other firmware versions of The Fives | **Not officially supported.** Older or newer releases should also work as long as they are the USB update files, but only the current Klipsch download has been tested. The app refuses files it doesn't recognise. |
 | The Sevens, The Nines, other models | **Not supported.** The tool refuses files it doesn't recognise. |
 
