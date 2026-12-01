@@ -364,6 +364,9 @@ final class AppModel {
         if !notes.isEmpty && !valuesFit(.standard) && valuesFit(.expert) {
             expertMode = true
             notes.append("Some values are outside the standard limits, so Expert mode was switched on.")
+        } else if !notes.isEmpty && crossoverChanged && !expertMode {
+            expertMode = true
+            notes.append("The woofer/tweeter crossover was changed in these files, so Expert mode was switched on to keep that change.")
         }
         detectedChanges = notes
         pendingDSPRestore = [:]
@@ -463,6 +466,8 @@ final class AppModel {
         set { if stockHighPassHz > 0 { highPassScale = min(limits.crossoverScale.upperBound, max(limits.crossoverScale.lowerBound, newValue / stockHighPassHz)) } }
     }
 
+    /// The woofer/tweeter crossover is only exported in Expert mode (the speaker isn't designed for it).
+    var crossoverActive: Bool { crossoverEnabled && expertMode }
     var crossoverChanged: Bool { abs(lowPassScale - 1) > 1e-9 || abs(highPassScale - 1) > 1e-9 }
 
     // MARK: sub-out helpers
@@ -585,7 +590,7 @@ final class AppModel {
             s.mainHighPass = mainHighPassScale
             if stockAlwaysHz > 0, alwaysHighPassHz > 0 { s.alwaysHighPass = alwaysHighPassHz / stockAlwaysHz }
         }
-        if crossoverEnabled { s.wooferLowPass = lowPassScale; s.tweeterHighPass = highPassScale }
+        if crossoverActive { s.wooferLowPass = lowPassScale; s.tweeterHighPass = highPassScale }
         return s
     }
 
@@ -623,7 +628,7 @@ final class AppModel {
             .errorDescription
     }
 
-    var crossoverIssue: String? { crossoverEnabled && crossoverChanged ? dspIssue : nil }
+    var crossoverIssue: String? { crossoverActive && crossoverChanged ? dspIssue : nil }
     var subIssue: String? {
         subEnabled && (subChanged || qChanged || abs(alwaysHighPassHz - stockAlwaysHz) > 1e-6) ? dspIssue : nil
     }

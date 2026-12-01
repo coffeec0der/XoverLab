@@ -16,8 +16,18 @@ struct CrossoverView: View {
         @Bindable var model = model
         if let dsp = model.dsp?.image {
             PaneLayout {
+                Card(title: "Leave this at stock", systemImage: "exclamationmark.octagon") {
+                    Text("The woofer, tweeter and cabinet of the speaker are designed for Klipsch's crossover. Moving it is not what the speaker is made for: lowering it can overload and damage the tweeter, and raising it pushes the woofer into a range it doesn't play well. This page is for experiments only.")
+                        .font(.callout)
+                    if !model.expertMode {
+                        Label("Locked. Turn on Expert mode (bottom of the sidebar) to change the crossover.", systemImage: "lock.fill")
+                            .font(.callout.bold()).foregroundStyle(.orange)
+                    }
+                }
+
                 Toggle("Include crossover change in export", isOn: $model.crossoverEnabled)
                     .toggleStyle(.switch)
+                    .disabled(!model.expertMode)
 
                 Card(title: "Settings") {
                     Picker("Assumed DSP sample rate", selection: $model.sampleRate) {
@@ -46,11 +56,9 @@ struct CrossoverView: View {
                     if let issue = model.crossoverIssue {
                         Label(issue, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
                     }
-                    HStack {
-                        Button("Reset to stock") { model.resetCrossover() }
-                        Button("+10% (safe first test)") { model.linked = true; model.lowPassScale = 1.1 }
-                    }
+                    Button("Reset to stock") { model.resetCrossover() }
                 }
+                .disabled(!model.expertMode)
 
             } charts: {
                 Card(title: "Frequency response of the crossover filters") {

@@ -13,7 +13,7 @@ A native SwiftUI app for macOS 14 (Sonoma) or later. On first launch it shows th
   chosen from the summed response, optional 12 dB/oct sub slope, and separate control of the
   always-on woofer protection high-pass (frequency and Q). The chart shows speakers, sub and
   their phase-correct sum.
-- **Woofer / Tweeter:** sliders and number fields for the woofer low-pass and tweeter
+- **Woofer / Tweeter** (locked unless Expert mode is on; leave at stock): sliders and number fields for the woofer low-pass and tweeter
   high-pass (linked or separate), a 48/96 kHz toggle, and a live frequency-response
   chart of stock vs new.
 - **Extra correction bands:** three extra peaking filters (frequency, gain, Q) that replace the

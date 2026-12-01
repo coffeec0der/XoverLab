@@ -86,7 +86,7 @@ struct ContentView: View {
             let edited = model.subChanged || model.qChanged || abs(model.alwaysHighPassHz - model.stockAlwaysHz) > 0.5
             return model.subEnabled && edited && model.dsp != nil ? Text("edited") : nil
         case .levels: return (model.levelsEnabled && model.levelsChanged && model.dsp != nil) || model.toneChanged ? Text("edited") : nil
-        case .crossover: return model.crossoverEnabled && model.crossoverChanged && model.dsp != nil ? Text("edited") : nil
+        case .crossover: return model.crossoverActive && model.crossoverChanged && model.dsp != nil ? Text("edited") : nil
         case .dynamicBass: return model.dynamicBassEnabled && model.dynamicBassChanged && model.mcu != nil ? Text("edited") : nil
         default: return nil
         }
