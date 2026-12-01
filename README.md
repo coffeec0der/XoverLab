@@ -21,6 +21,8 @@ not tested on Intel Macs.
 Then follow [How to use it](#how-to-use-it) below.
 
 > [!IMPORTANT]
+> **XoverLab is in beta.** It works, but it's early and still being updated, so expect rough edges.
+>
 > **This project is completely vibe-coded.** It was written almost entirely with an AI assistant.
 > I'm not an audio or firmware engineer and honestly don't really know what I'm doing.
 > It works on my own pair of speakers, but that's all I can promise. Treat it as an experiment.
@@ -30,6 +32,12 @@ Then follow [How to use it](#how-to-use-it) below.
 > the drivers and void your warranty. Read the [disclaimer](DISCLAIMER.md) first and
 > **always keep the original firmware files** so you can go back to stock.
 
+> [!CAUTION]
+> **Don't change the woofer/tweeter crossover frequency.** The speaker's drivers and acoustic
+> design are made for Klipsch's crossover. Moving it isn't what the speaker is designed for:
+> lowering it can overload and damage the tweeter, and raising it pushes the woofer into a range
+> it doesn't play well. The option exists for experiments only; leave it at stock.
+
 *XoverLab is not affiliated with, endorsed by or supported by Klipsch Group, Inc. "Klipsch" and
 "The Fives" are trademarks of their owner and are used only to describe compatibility.
 This repository contains no manufacturer firmware or code.*
@@ -38,7 +46,7 @@ This repository contains no manufacturer firmware or code.*
 
 - **Sub-out crossover:** the crossover between the speakers and the subwoofer output (stock 80 Hz),
   with slope and Q presets, sub level and polarity.
-- **Woofer/tweeter crossover:** the crossover inside each speaker (stock about 2.35 kHz) and the tweeter level.
+- **Tweeter level** (and, for experiments only, the woofer/tweeter crossover: **leave it at stock**, see the caution above).
 - **Tonal EQ:** adjust or flatten Klipsch's built-in voicing filters.
 - **Dynamic Bass:** how much bass boost you get at each volume, the shape and frequency of the
   boost, and the fixed boost. For example: full bass at low volume, less boost (and less
@@ -57,7 +65,7 @@ This repository contains no manufacturer firmware or code.*
 | ![Firmware page: loaded files, checksum and self-test](docs/screenshots/firmware.webp) | ![Sub-Out page: crossover frequency, slope and Q presets](docs/screenshots/sub-out.webp) |
 | **Firmware:** load the official files; the app checks them | **Sub-Out:** crossover to the subwoofer, slope and Q |
 | ![Woofer / Tweeter page: crossover sliders and response chart](docs/screenshots/woofer-tweeter.webp) | ![Levels & EQ page: levels and factory tonal EQ](docs/screenshots/levels-eq.webp) |
-| **Woofer / Tweeter:** crossover inside the speaker | **Levels & EQ:** levels, fixed boost and Klipsch's EQ |
+| **Woofer / Tweeter:** crossover inside the speaker (leave at stock) | **Levels & EQ:** levels, fixed boost and Klipsch's EQ |
 
 ## Supported models
 

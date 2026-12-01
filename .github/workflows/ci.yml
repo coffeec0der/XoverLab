@@ -62,11 +62,10 @@ jobs:
           EOF
           gh release delete latest --cleanup-tag --yes || true
           gh release create latest macos/build/XoverLab-macOS.zip \
-            --prerelease --target "$GITHUB_SHA" \
+            --prerelease --latest=false --target "$GITHUB_SHA" \
             --title "Latest build (${GITHUB_REF_NAME})" --notes-file notes.md
 
       # Versioned release when a tag like v0.1.0 or v0.1.0-beta is pushed
-      # (tags with a "-" suffix are marked as pre-release)
       - name: Publish tagged release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
@@ -81,8 +80,9 @@ jobs:
 
           See the [README](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/README.md) for the step-by-step guide. The command-line tool (\`cli/xoverlab.py\`) is in the source code below.
           EOF
-          PRE="--prerelease=false"
-          case "$GITHUB_REF_NAME" in *-*) PRE="--prerelease";; esac
+          # Always a full release marked "Latest", so the repo page shows it as the current version
+          # (GitHub never shows the "Latest" badge on a pre-release).
+          PRE="--prerelease=false --latest"
           # The release may already exist (created on github.com together with the tag):
           # then just attach the app and fill in the notes.
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
