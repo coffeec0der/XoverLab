@@ -1,8 +1,24 @@
 # XoverLab
 
-**Unofficial tuning tool for Klipsch The Fives powered speakers.**
-XoverLab changes the speakers' sound tuning by patching the official firmware update files
-that you download yourself. You then install them with the speaker's normal USB update.
+**Unofficial, open-source tuning tool for Klipsch The Fives powered speakers.**
+Change the crossover, sub-out, EQ and Dynamic Bass by patching the official firmware update
+files, then install them with the speaker's normal USB update.
+
+## ⬇️ Download
+
+| | |
+|---|---|
+| **Mac app** (recommended) | **[Download XoverLab for macOS](https://github.com/coffeec0der/XoverLab/releases/download/latest/XoverLab-macOS.zip)** (macOS 14 or later, Apple silicon and Intel) |
+| **Command-line tool** | **[Download xoverlab.py](https://raw.githubusercontent.com/coffeec0der/XoverLab/main/cli/xoverlab.py)** (right-click → *Save Link As…*; needs Python 3) |
+
+All versions are on the [Releases page](https://github.com/coffeec0der/XoverLab/releases).
+
+**Opening the app the first time:** unzip it and move **XoverLab** to Applications. The app
+isn't notarized by Apple, so macOS blocks it the first time: open **System Settings → Privacy
+& Security**, scroll down and click **Open Anyway**. Tested on an Apple silicon Mac (M1);
+not tested on Intel Macs.
+
+Then follow [How to use it](#how-to-use-it) below.
 
 > [!IMPORTANT]
 > **This project is completely vibe-coded.** It was written almost entirely with an AI assistant.
@@ -52,16 +68,6 @@ This repository contains no manufacturer firmware or code.*
 | Other firmware versions of The Fives | **Not officially supported.** Older or newer releases should also work as long as they are the USB update files, but only the current Klipsch download has been tested. The app refuses files it doesn't recognise. |
 | The Sevens, The Nines, other models | **Not supported.** The tool refuses files it doesn't recognise. |
 
-## Download
-
-Get `XoverLab-macOS.zip` from the [Releases page](https://github.com/coffeec0der/XoverLab/releases).
-It's a universal app (Apple silicon and Intel) for macOS 14 or later. Tested on an Apple silicon Mac (M1); not tested on Intel Macs.
-
-1. Unzip it and move **XoverLab** to Applications.
-2. The app is not notarized, so the first time macOS blocks it. Open
-   **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
-   (Or run `xattr -dr com.apple.quarantine "/Applications/XoverLab.app"`.)
-
 ## How to use it
 
 1. **Get the official firmware from Klipsch.** XoverLab doesn't include any firmware; you download
@@ -89,17 +95,26 @@ shows their settings and always exports from the factory values, so nothing gets
 
 ## Command-line tool
 
-There is also a Python 3 command-line tool with the same features (no dependencies):
+There is also a Python 3 command-line tool with the same features, in one file with no
+dependencies. [Download `xoverlab.py`](https://raw.githubusercontent.com/coffeec0der/XoverLab/main/cli/xoverlab.py)
+(right-click → *Save Link As…*), or in Terminal:
 
 ```bash
-python3 cli/xoverlab.py info DSPTFV03.bin                                       # show filters, check file
-python3 cli/xoverlab.py patch DSPTFV03.bin -o out/DSPTFV03.bin --sub-xover 100  # sub-out crossover
-python3 cli/xoverlab.py patch DSPTFV03.bin -o out/DSPTFV03.bin --tweeter-level -1.5
-python3 cli/xoverlab.py dynbass MCUTFV03.bin --knee 24 --rate 1.0 -o out/MCUTFV03.bin
-python3 cli/xoverlab.py dynbass MCUTFV03.bin --band1 194:-7:6.5 --band2 271:-4:9 -o out/MCUTFV03.bin
+curl -LO https://raw.githubusercontent.com/coffeec0der/XoverLab/main/cli/xoverlab.py
 ```
 
-Run `python3 cli/xoverlab.py <command> -h` for all options. Copy patched files to the USB
+macOS asks to install the developer tools the first time you run `python3`; that's normal.
+Examples (in the repository the file is at `cli/xoverlab.py`):
+
+```bash
+python3 xoverlab.py info DSPTFV03.bin                                       # show filters, check file
+python3 xoverlab.py patch DSPTFV03.bin -o out/DSPTFV03.bin --sub-xover 100  # sub-out crossover
+python3 xoverlab.py patch DSPTFV03.bin -o out/DSPTFV03.bin --tweeter-level -1.5
+python3 xoverlab.py dynbass MCUTFV03.bin --knee 24 --rate 1.0 -o out/MCUTFV03.bin
+python3 xoverlab.py dynbass MCUTFV03.bin --band1 194:-7:6.5 --band2 271:-4:9 -o out/MCUTFV03.bin
+```
+
+Run `python3 xoverlab.py <command> -h` for all options. Copy patched files to the USB
 stick **under their original file names**, together with the rest of the official package.
 
 ## Build from source
