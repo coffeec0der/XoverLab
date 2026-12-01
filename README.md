@@ -18,6 +18,8 @@ isn't notarized by Apple, so macOS blocks it the first time: open **System Setti
 & Security**, scroll down and click **Open Anyway**. Tested on an Apple silicon Mac (M1);
 not tested on Intel Macs.
 
+You also need the official firmware from
+[Klipsch's support page](https://support.klipsch.com/hc/en-us/articles/360046482812-The-Fives-USB-Firmware-Update-Step-1).
 Then follow [How to use it](#how-to-use-it) below.
 
 > [!IMPORTANT]
@@ -79,8 +81,10 @@ This repository contains no manufacturer firmware or code.*
 ## How to use it
 
 1. **Get the official firmware from Klipsch.** XoverLab doesn't include any firmware; you download
-   it yourself. On the Klipsch support website, open the **USB firmware update** page for The Fives:
-   **step 1** there has the download. Unzip it and keep this folder as your untouched backup.
+   it yourself from Klipsch's official support page:
+   [The Fives USB Firmware Update, Step 1](https://support.klipsch.com/hc/en-us/articles/360046482812-The-Fives-USB-Firmware-Update-Step-1)
+   (or [download the file directly](https://pubklipschfirmwarefiles.s3.us-east-2.amazonaws.com/Fives/FivesUpdaterFiles/Fives_Combo_Update_Step1.zip)
+   from Klipsch's server). Unzip it and keep this folder as your untouched backup.
 2. **Load it.** Open XoverLab, accept the disclaimer and drag the firmware folder onto the
    **Firmware** page. The app checks the files and shows what it found.
 3. **Adjust.** Use the pages in the sidebar (Sub-Out, Crossover, Levels & EQ, Dynamic Bass).
