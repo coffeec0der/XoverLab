@@ -1,0 +1,14 @@
+# Firmware images are Klipsch copyrighted material - never commit them
+*.bin
+*.BIN
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS / Xcode / SwiftPM
+.DS_Store
+.build/
+*.xcodeproj/xcuserdata/
+DerivedData/
+build/
